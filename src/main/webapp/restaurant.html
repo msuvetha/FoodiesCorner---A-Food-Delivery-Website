@@ -1,0 +1,957 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Foodies Corner | Copyright (c) 2026 Suvetha. All rights reserved. | Designed and developed by Suvetha. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodies Corner - Explore Restaurants</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fbf6f2;
+            color: #2c1610;
+        }
+
+        /* ================= NAVBAR ================= */
+        header {
+            background-color: #46170b;
+            color: #ffffff;
+            padding: 14px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        .logo-badge {
+            font-size: 28px;
+            background-color: #5e2212;
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: 1px solid #f8b84e;
+        }
+
+        .logo-text h1 {
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .logo-text p {
+            font-size: 11.5px;
+            color: #e0c3b8;
+            font-style: italic;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        nav button, nav a {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        nav button:hover, nav a:hover {
+            color: #f8b84e;
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        nav .active {
+            background-color: #f8b84e;
+            color: #3a1208;
+            font-weight: 700;
+        }
+
+        nav .active:hover {
+            background-color: #e5a336;
+            color: #3a1208;
+        }
+
+        .divider {
+            color: #7a3e2e;
+            font-size: 16px;
+        }
+
+        .cart-badge {
+            background-color: #e63946;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 50%;
+            margin-left: 2px;
+        }
+
+        /* Profile Dropdown */
+        .profile-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background-color: #ffffff;
+            min-width: 175px;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(70, 23, 11, 0.25);
+            border: 1px solid #f0e3dc;
+            padding: 6px 0;
+            z-index: 1001;
+        }
+
+        .profile-dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu button {
+            color: #2c1610;
+            padding: 9px 16px;
+            display: block;
+            width: 100%;
+            text-align: left;
+            font-size: 13.5px;
+            border-radius: 0;
+        }
+
+        .dropdown-menu button:hover {
+            background-color: #fbf6f2;
+            color: #46170b;
+            font-weight: 600;
+        }
+
+        /* ================= HERO SECTION ================= */
+        .hero {
+            background: radial-gradient(circle at 82% 45%, #7a2813 0%, #3b1107 48%, #1b0703 100%);
+            padding: 70px 60px;
+            color: #ffffff;
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            overflow: hidden;
+        }
+
+        .hero-left {
+            max-width: 600px;
+        }
+
+        .hero h2 {
+            font-size: 46px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .hero h2 span {
+            color: #f8b84e;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #f2ded8;
+            margin-bottom: 28px;
+        }
+
+        .hero-art {
+            font-size: 140px;
+            line-height: 1;
+            filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.5));
+            user-select: none;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+            border-radius: 30px;
+            padding: 6px 8px 6px 20px;
+            max-width: 540px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        .search-icon {
+            color: #666666;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            flex: 1;
+            font-size: 14px;
+            color: #333333;
+        }
+
+        .clear-btn {
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 0 10px;
+            display: none;
+        }
+
+        .search-bar button.search-submit {
+            background-color: #f8b84e;
+            color: #3a1208;
+            border: none;
+            padding: 10px 26px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .search-bar button.search-submit:hover {
+            background-color: #e5a336;
+        }
+
+        /* ================= EXPLORE RESTAURANTS ================= */
+        .restaurants-section {
+            padding: 45px 60px 65px;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-header h3 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #3d140a;
+            margin-bottom: 6px;
+        }
+
+        .section-header p {
+            font-size: 14.5px;
+            color: #7c5c52;
+        }
+
+        .restaurant-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 50px 20px;
+            grid-column: 1 / -1;
+            background: #ffffff;
+            border-radius: 14px;
+            border: 1px solid #f0e3dc;
+        }
+
+        /* ================= RESTAURANT CARD ================= */
+        .restaurant-card {
+            background-color: #ffffff;
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            gap: 16px;
+            box-shadow: 0 4px 14px rgba(70, 23, 11, 0.08);
+            border: 1px solid #f0e3dc;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(70, 23, 11, 0.16);
+        }
+
+        .card-img {
+            width: 145px;
+            height: 165px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background-color: #46170b;
+            border: 1px solid #ead8ce;
+        }
+
+        .card-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .restaurant-name {
+            font-size: 17px;
+            font-weight: 700;
+            color: #2b1008;
+            margin-bottom: 6px;
+        }
+
+        .meta-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .rating-badge {
+            background-color: #f8f2d8;
+            color: #3a2e08;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .star-icon {
+            color: #f4b400;
+            font-size: 13px;
+        }
+
+        .eta {
+            font-size: 12px;
+            font-weight: 600;
+            color: #d96b27;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .info-line {
+            font-size: 12px;
+            color: #5c433b;
+            margin-bottom: 4px;
+            line-height: 1.35;
+        }
+
+        .description {
+            font-size: 11.5px;
+            color: #7e6860;
+            margin-top: 3px;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .order-btn {
+            align-self: flex-end;
+            background-color: #46170b;
+            color: #ffffff;
+            border: none;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .order-btn:hover {
+            background-color: #6b2412;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background-color: #46170b;
+            color: #ffffff;
+            padding: 35px 60px 18px;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #632819;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-right: 40px;
+            border-right: 1px solid #632819;
+        }
+
+        .footer-col h4 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 5px;
+        }
+
+        .footer-col ul li a {
+            color: #e0c3b8;
+            text-decoration: none;
+            font-size: 12.5px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #f8b84e;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-icons a {
+            width: 30px;
+            height: 30px;
+            background-color: #ffffff;
+            color: #46170b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .social-icons a:hover {
+            background-color: #f8b84e;
+            transform: scale(1.1);
+        }
+
+        .contact-item {
+            font-size: 12.5px;
+            color: #e0c3b8;
+            margin-bottom: 6px;
+        }
+
+        .footer-tagline {
+            font-size: 18px;
+            font-style: italic;
+            font-weight: 700;
+            color: #f8b84e;
+            line-height: 1.4;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 15px;
+            font-size: 12px;
+            color: #d4b2a7;
+        }
+
+        /* ================= MODALS & TOAST ================= */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            padding: 28px;
+            border-radius: 14px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+            border-top: 5px solid #46170b;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .modal-header h3 {
+            color: #46170b;
+            font-size: 20px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            border: 1px solid #d6c5bc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .modal-submit {
+            width: 100%;
+            background: #46170b;
+            color: #ffffff;
+            border: none;
+            padding: 11px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .modal-submit:hover {
+            background: #6b2412;
+        }
+
+        .cart-item-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0e3dc;
+            font-size: 13.5px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #46170b;
+            color: #ffffff;
+            border-left: 5px solid #f8b84e;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+            font-size: 14px;
+            display: none;
+            z-index: 3000;
+        }
+
+        @media (max-width: 1150px) {
+            .restaurant-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 850px) {
+            header, .hero, .restaurants-section, footer {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .divider, .hero-art {
+                display: none;
+            }
+            .restaurant-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h2 {
+                font-size: 32px;
+            }
+        }
+    </style>
+<script>try{if(localStorage.getItem("fc-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<link rel="stylesheet" href="css/light.css">
+<script defer src="js/mode.js"></script>
+</head>
+<body>
+
+    <!-- ================= HEADER / NAVBAR ================= -->
+    <header>
+        <div class="logo-container" onclick="resetSearch()">
+            <span class="logo-badge">👨‍🍳</span>
+            <div class="logo-text">
+                <h1>Foodies Corner</h1>
+                <p>Good Food. Good Mood.</p>
+            </div>
+        </div>
+
+        <nav>
+            <button class="active" onclick="resetSearch()">🏠 Home</button>
+            <span class="divider">|</span>
+            <button onclick="openModal('signinModal')">👤 Sign In</button>
+            <span class="divider">|</span>
+            <button onclick="openModal('signupModal')">➕ Sign Up</button>
+            <span class="divider">|</span>
+            <button onclick="openCartModal()">🛒 Cart <span class="cart-badge" id="cartCount">0</span></button>
+            <span class="divider">|</span>
+            <div class="profile-dropdown">
+                <button>⭕ Profile ▾</button>
+                <div class="dropdown-menu">
+                    <button onclick="showToast('Viewing Profile: Guest User')">My Profile</button>
+                    <button onclick="openCartModal()">My Cart &amp; Orders</button>
+                    <button onclick="showToast('Saved Address: Bengaluru, Karnataka')">Saved Addresses</button>
+                    <button onclick="showToast('Logged out successfully')">Logout</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ================= HERO BANNER ================= -->
+    <section class="hero">
+        <div class="hero-left">
+            <h2>Delicious Food,<br><span>Delivered with Love</span> ❤️</h2>
+            <p>Explore the best restaurants near you!</p>
+
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Search by restaurant, cuisine, or area..." onkeyup="filterRestaurants()">
+                <button type="button" class="clear-btn" id="clearBtn" onclick="resetSearch()">✕</button>
+                <button type="button" class="search-submit" onclick="filterRestaurants()">Search</button>
+            </div>
+        </div>
+        <div class="hero-art">🍕🍔🍜</div>
+    </section>
+
+    <!-- ================= RESTAURANTS LISTING (45 ITEMS) ================= -->
+    <section class="restaurants-section" id="restaurantsSection">
+        <div class="section-header">
+            <h3>Explore Restaurants</h3>
+            <p id="resultSummary">Showing all 45 top-rated restaurants in Bengaluru.</p>
+        </div>
+
+        <div class="restaurant-grid" id="restaurantGrid"></div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <span class="logo-badge">👨‍🍳</span>
+                <div class="logo-text">
+                    <h1>Foodies Corner</h1>
+                    <p>Good Food. Good Mood.</p>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a onclick="resetSearch()">Home</a></li>
+                    <li><a onclick="openModal('signinModal')">Sign In</a></li>
+                    <li><a onclick="openModal('signupModal')">Sign Up</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#instagram" onclick="showToast('Opening Instagram...')">IG</a>
+                    <a href="#facebook" onclick="showToast('Opening Facebook...')">f</a>
+                    <a href="#youtube" onclick="showToast('Opening YouTube...')">▶</a>
+                    <a href="#twitter" onclick="showToast('Opening X...')">X</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p class="contact-item">✉️ support@foodiescorner.in</p>
+                <p class="contact-item">📞 +91 98765 43210</p>
+            </div>
+
+            <div class="footer-tagline">
+                Eat Happy...<br>
+                Live Happy...
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2026 Foodies Corner. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- ================= MODALS ================= -->
+    <!-- Sign In Modal -->
+    <div class="modal-overlay" id="signinModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Sign In</h3>
+                <button class="close-modal" onclick="closeModal('signinModal')">&times;</button>
+            </div>
+            <input type="email" class="modal-input" placeholder="Email Address">
+            <input type="password" class="modal-input" placeholder="Password">
+            <button class="modal-submit" onclick="closeModal('signinModal'); showToast('Signed in successfully!')">Sign In</button>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div class="modal-overlay" id="signupModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Create Account</h3>
+                <button class="close-modal" onclick="closeModal('signupModal')">&times;</button>
+            </div>
+            <input type="text" class="modal-input" placeholder="Full Name">
+            <input type="email" class="modal-input" placeholder="Email Address">
+            <input type="password" class="modal-input" placeholder="Create Password">
+            <button class="modal-submit" onclick="closeModal('signupModal'); showToast('Account created! Welcome to Foodies Corner.')">Sign Up</button>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Your Cart</h3>
+                <button class="close-modal" onclick="closeModal('cartModal')">&times;</button>
+            </div>
+            <div id="cartItemsContainer" style="margin-bottom: 16px; max-height: 220px; overflow-y: auto;"></div>
+            <button class="modal-submit" onclick="checkoutCart()">Place Order</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Valid W3C SVG fallback (works 100% offline or if network blocks external photos)
+        function makeFallbackSvg(emoji, label, bg1, bg2) {
+            const svg = `<svg xmlns="http://w3.org" width="300" height="340" viewBox="0 0 300 340">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="${bg1}"/>
+                        <stop offset="100%" stop-color="${bg2}"/>
+                    </linearGradient>
+                </defs>
+                <rect width="300" height="340" fill="url(#g)"/>
+                <circle cx="150" cy="145" r="85" fill="rgba(255,255,255,0.18)"/>
+                <text x="150" y="175" font-size="95" text-anchor="middle">${emoji}</text>
+                <rect x="25" y="265" width="250" height="42" rx="21" fill="rgba(0,0,0,0.45)"/>
+                <text x="150" y="292" font-family="Segoe UI, sans-serif" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">${label}</text>
+            </svg>`;
+            return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+        }
+
+        const restaurants = [
+            { name: "Burger Hub", rating: "4.6", eta: "25-30 mins", cuisine: "American", address: "HSR Layout, Bengaluru", desc: "Juicy burgers, crispy fries and more!", kw: "burger,fries", emoji: "🍔", tag: "Burgers", c1: "#b84a14", c2: "#46170b" },
+            { name: "Wok & Bowl", rating: "4.5", eta: "30-35 mins", cuisine: "Chinese", address: "Koramangala, Bengaluru", desc: "Authentic Asian flavours and wok-tossed noodles.", kw: "noodles,chinese", emoji: "🍜", tag: "Noodles", c1: "#9e2a2b", c2: "#330c0d" },
+            { name: "Pizza Corner", rating: "4.7", eta: "20-25 mins", cuisine: "Italian", address: "Indiranagar, Bengaluru", desc: "Freshly baked wood-fired pizzas with rich cheese.", kw: "pizza,cheese", emoji: "🍕", tag: "Woodfire Pizza", c1: "#c8551f", c2: "#541a08" },
+            { name: "Green Leaf Cafe", rating: "4.4", eta: "20-30 mins", cuisine: "South Indian", address: "Jayanagar, Bengaluru", desc: "Traditional crispy dosas, idlis, and filter coffee.", kw: "dosa,indian", emoji: "🥞", tag: "Masala Dosa", c1: "#386641", c2: "#1b3a20" },
+            { name: "Spice Garden", rating: "4.5", eta: "30-40 mins", cuisine: "North Indian", address: "MG Road, Bengaluru", desc: "Rich curries, aromatic biryanis, and tandoori breads.", kw: "curry,indian", emoji: "🍛", tag: "Royal Curry", c1: "#bc6c25", c2: "#5c2c06" },
+            { name: "Food Palace", rating: "4.6", eta: "35-40 mins", cuisine: "Multi-Cuisine", address: "Whitefield, Bengaluru", desc: "A wide variety of delicious dishes for everyone.", kw: "pasta,dish", emoji: "🍝", tag: "Chef Special", c1: "#8c2f39", c2: "#3b1015" },
+            { name: "Royal Biryani House", rating: "4.8", eta: "25-35 mins", cuisine: "Hyderabadi", address: "BTM Layout, Bengaluru", desc: "Slow-cooked dum biryani served with mirchi ka salan.", kw: "biryani,rice", emoji: "🍲", tag: "Dum Biryani", c1: "#a44a1f", c2: "#421806" },
+            { name: "Taco Fiesta", rating: "4.5", eta: "20-25 mins", cuisine: "Mexican", address: "Church Street, Bengaluru", desc: "Crunchy tacos, loaded burritos, and fresh guacamole.", kw: "tacos,mexican", emoji: "🌮", tag: "Tacos", c1: "#c97a16", c2: "#593204" },
+            { name: "Sushi Zen", rating: "4.7", eta: "35-45 mins", cuisine: "Japanese", address: "Lavelle Road, Bengaluru", desc: "Handcrafted sushi rolls, sashimi, and warm miso soup.", kw: "sushi,japanese", emoji: "🍣", tag: "Sushi Rolls", c1: "#2b5876", c2: "#142838" },
+            { name: "Tandoori Flames", rating: "4.6", eta: "30-35 mins", cuisine: "Mughlai", address: "Frazer Town, Bengaluru", desc: "Charcoal-grilled kebabs, tikka platters, and butter naan.", kw: "kebab,grill", emoji: "🍢", tag: "Kebabs", c1: "#9b2226", c2: "#3d090b" },
+            { name: "Pasta Street", rating: "4.5", eta: "25-30 mins", cuisine: "Italian", address: "Cunningham Road, Bengaluru", desc: "Creamy Alfredo, arrabbiata penne, and garlic bread.", kw: "pasta,italian", emoji: "🍝", tag: "Creamy Pasta", c1: "#b5651d", c2: "#4d2606" },
+            { name: "Dosa Plaza", rating: "4.3", eta: "15-20 mins", cuisine: "South Indian", address: "Malleshwaram, Bengaluru", desc: "Over 50 varieties of crispy ghee roast and masala dosas.", kw: "idli,dosa", emoji: "🫓", tag: "Ghee Roast", c1: "#588157", c2: "#243b24" },
+            { name: "Noodle Express", rating: "4.4", eta: "20-30 mins", cuisine: "Pan-Asian", address: "Electronic City, Bengaluru", desc: "Steaming ramen bowls, hakka noodles, and spring rolls.", kw: "ramen,soup", emoji: "🥡", tag: "Hakka Noodles", c1: "#ae2012", c2: "#470a04" },
+            { name: "BBQ Nation Grill", rating: "4.7", eta: "35-45 mins", cuisine: "Barbecue", address: "JP Nagar, Bengaluru", desc: "Smoky grilled platters, peri-peri wings, and brownies.", kw: "barbecue,meat", emoji: "🍖", tag: "BBQ Grill", c1: "#7f2704", c2: "#330e01" },
+            { name: "Shawarma King", rating: "4.5", eta: "15-25 mins", cuisine: "Lebanese", address: "Kammanahalli, Bengaluru", desc: "Juicy chicken shawarma rolls, hummus, and falafel wraps.", kw: "shawarma,wrap", emoji: "🌯", tag: "Shawarma", c1: "#a65e2e", c2: "#45230d" },
+            { name: "Sweet Tooth Bakery", rating: "4.8", eta: "20-25 mins", cuisine: "Desserts & Bakery", address: "Indiranagar, Bengaluru", desc: "Freshly glazed donuts, chocolate truffles, and cupcakes.", kw: "donut,dessert", emoji: "🍩", tag: "Sweet Donuts", c1: "#9d4edd", c2: "#3c096c" },
+            { name: "Healthy Bowl Co.", rating: "4.6", eta: "20-30 mins", cuisine: "Healthy & Salads", address: "Bellandur, Bengaluru", desc: "Farm-fresh Buddha bowls, quinoa salads, and juices.", kw: "salad,healthy", emoji: "🥗", tag: "Fresh Bowls", c1: "#2d6a4f", c2: "#1b4332" },
+            { name: "Bangkok Thai Kitchen", rating: "4.5", eta: "30-40 mins", cuisine: "Thai", address: "Koramangala, Bengaluru", desc: "Fragrant Thai green curry, pad thai, and mango rice.", kw: "thai,food", emoji: "🍛", tag: "Thai Curry", c1: "#ca6702", c2: "#592c01" },
+            { name: "Punjabi Dhaba", rating: "4.6", eta: "25-35 mins", cuisine: "North Indian", address: "Marathahalli, Bengaluru", desc: "Hearty dal makhani, paneer butter masala, and lassi.", kw: "paneer,naan", emoji: "🥘", tag: "Paneer Masala", c1: "#bb3e03", c2: "#4f1901" },
+            { name: "Momo Mania", rating: "4.4", eta: "15-25 mins", cuisine: "Tibetan & Chinese", address: "HSR Layout, Bengaluru", desc: "Steamed, pan-fried, and tandoori momos with chutney.", kw: "dumplings,momos", emoji: "🥟", tag: "Hot Momos", c1: "#8f2d56", c2: "#3b1022" },
+            { name: "Coastal Catch", rating: "4.7", eta: "30-40 mins", cuisine: "Mangalorean Seafood", address: "Residency Road, Bengaluru", desc: "Authentic fish curry, prawn ghee roast, and neer dosa.", kw: "seafood,fish", emoji: "🍤", tag: "Seafood", c1: "#1d4e89", c2: "#0b223d" },
+            { name: "The Sandwich Club", rating: "4.3", eta: "15-20 mins", cuisine: "Cafe & Fast Food", address: "Brigade Road, Bengaluru", desc: "Triple-decker club sandwiches, paninis, and cold coffee.", kw: "sandwich,toast", emoji: "🥪", tag: "Club Sandwich", c1: "#b07d62", c2: "#4a3226" },
+            { name: "Waffle & Pancake Co.", rating: "4.7", eta: "20-25 mins", cuisine: "Desserts", address: "Kalyan Nagar, Bengaluru", desc: "Crispy Belgian waffles and fluffy maple syrup pancakes.", kw: "waffle,pancake", emoji: "🧇", tag: "Waffles", c1: "#9c6644", c2: "#422818" },
+            { name: "Crispy Fried Chicken", rating: "4.4", eta: "20-30 mins", cuisine: "American Fast Food", address: "Yelahanka, Bengaluru", desc: "Golden crunchy fried chicken buckets and spicy wings.", kw: "friedchicken,wings", emoji: "🍗", tag: "Fried Chicken", c1: "#c8551f", c2: "#541a08" },
+            { name: "Chaat Bazaar", rating: "4.5", eta: "15-25 mins", cuisine: "Street Food", address: "Basavanagudi, Bengaluru", desc: "Tangy pani puri, crispy samosas, and aloo tikki.", kw: "samosa,snack", emoji: "🥟", tag: "Street Chaat", c1: "#d97706", c2: "#5e3202" },
+            { name: "Mediterranean Mezze", rating: "4.6", eta: "30-35 mins", cuisine: "Mediterranean", address: "Sadashivanagar, Bengaluru", desc: "Fresh Greek salads, pita platters, and grilled halloumi.", kw: "hummus,pita", emoji: "🥙", tag: "Mezze Platter", c1: "#3a5a40", c2: "#1b2b1e" },
+            { name: "Chill & Shake Bar", rating: "4.5", eta: "15-20 mins", cuisine: "Beverages & Shakes", address: "New BEL Road, Bengaluru", desc: "Thick Belgian chocolate milkshakes and mojitos.", kw: "milkshake,smoothie", emoji: "🥤", tag: "Thick Shakes", c1: "#6d597a", c2: "#2e2436" },
+            { name: "Sizzler Steakhouse", rating: "4.7", eta: "35-45 mins", cuisine: "Continental", address: "St. Marks Road, Bengaluru", desc: "Smoky pepper steaks, herb veggies, and mashed potatoes.", kw: "steak,grill", emoji: "🥩", tag: "Sizzlers", c1: "#7f1d1d", c2: "#360a0a" },
+            { name: "Gelato Italiano", rating: "4.8", eta: "15-20 mins", cuisine: "Ice Cream & Gelato", address: "UB City, Bengaluru", desc: "Artisanal Italian gelato scoops, sundaes, and cones.", kw: "icecream,gelato", emoji: "🍨", tag: "Gelato", c1: "#be185d", c2: "#520826" },
+            { name: "Seoul Korean BBQ", rating: "4.6", eta: "30-40 mins", cuisine: "Korean", address: "Hennur Road, Bengaluru", desc: "Spicy tteokbokki, bibimbap bowls, and Korean chicken.", kw: "korean,food", emoji: "🍱", tag: "Korean Bowl", c1: "#b91c1c", c2: "#4a0909" },
+            { name: "Thali Junction", rating: "4.5", eta: "25-30 mins", cuisine: "Indian Thali", address: "Rajajinagar, Bengaluru", desc: "Wholesome homestyle veg and non-veg Maharaja thalis.", kw: "thali,indianfood", emoji: "🍽️", tag: "Royal Thali", c1: "#b45309", c2: "#4a2103" },
+            { name: "Artisan Bakehouse", rating: "4.7", eta: "20-30 mins", cuisine: "French Bakery", address: "Cooke Town, Bengaluru", desc: "Flaky butter croissants, sourdough, and fruit tarts.", kw: "croissant,bakery", emoji: "🥐", tag: "Croissants", c1: "#92400e", c2: "#3d1a04" },
+            { name: "Saigon Pho House", rating: "4.5", eta: "30-35 mins", cuisine: "Vietnamese", address: "Indiranagar, Bengaluru", desc: "Aromatic pho noodle soup, banh mi, and summer rolls.", kw: "pho,noodles", emoji: "🍜", tag: "Pho Bowl", c1: "#15803d", c2: "#083619" },
+            { name: "Malabar Spice", rating: "4.6", eta: "25-35 mins", cuisine: "Kerala", address: "Madiwala, Bengaluru", desc: "Flaky Malabar parotta, spicy roast, and appam stew.", kw: "parotta,curry", emoji: "🍛", tag: "Malabar Feast", c1: "#854d0e", c2: "#382004" },
+            { name: "Cheesy Crust Pizzeria", rating: "4.4", eta: "25-30 mins", cuisine: "Italian & Fast Food", address: "Banashankari, Bengaluru", desc: "Cheese-burst pizzas loaded with farm-fresh toppings.", kw: "pepperoni,pizza", emoji: "🍕", tag: "Cheese Burst", c1: "#c2410c", c2: "#4f1904" },
+            { name: "Wrap & Roll Express", rating: "4.3", eta: "15-25 mins", cuisine: "Kathi Rolls", address: "Sarjapur Road, Bengaluru", desc: "Kolkata-style double egg chicken and paneer rolls.", kw: "burrito,roll", emoji: "🌯", tag: "Kathi Rolls", c1: "#a16207", c2: "#422702" },
+            { name: "Soup & Salad Studio", rating: "4.5", eta: "20-25 mins", cuisine: "Healthy & Soups", address: "Richmond Town, Bengaluru", desc: "Hearty roasted tomato basil soup and Caesar salads.", kw: "soup,bowl", emoji: "🥣", tag: "Warm Soups", c1: "#4d7c0f", c2: "#1f3305" },
+            { name: "Dimsum Republic", rating: "4.6", eta: "25-35 mins", cuisine: "Cantonese", address: "Ulsoor, Bengaluru", desc: "Delicate crystal dumplings, bao buns, and jasmine tea.", kw: "dimsum,bao", emoji: "🥟", tag: "Dimsums", c1: "#9f1239", c2: "#420616" },
+            { name: "Napoli Woodfire", rating: "4.8", eta: "25-30 mins", cuisine: "Neapolitan Pizza", address: "Ashok Nagar, Bengaluru", desc: "Authentic sourdough Margherita and pepperoni pizzas.", kw: "margherita,pizza", emoji: "🍕", tag: "Neapolitan", c1: "#b91c1c", c2: "#470909" },
+            { name: "Smash Burger Co.", rating: "4.7", eta: "20-25 mins", cuisine: "Gourmet Burgers", address: "Koramangala, Bengaluru", desc: "Double-patty smash burgers with cheddar & secret sauce.", kw: "cheeseburger", emoji: "🍔", tag: "Smash Burger", c1: "#9a3412", c2: "#401406" },
+            { name: "Curry Leaf Kitchen", rating: "4.5", eta: "25-35 mins", cuisine: "Andhra & South Indian", address: "Hebbal, Bengaluru", desc: "Fiery Andhra meals, Gongura chicken, and curd rice.", kw: "rice,curry", emoji: "🍛", tag: "Andhra Meals", c1: "#3f6212", c2: "#1a2906" },
+            { name: "Bistro 24", rating: "4.6", eta: "30-40 mins", cuisine: "European", address: "Vasanth Nagar, Bengaluru", desc: "Grilled salmon, herb chicken, and garlic butter veggies.", kw: "salmon,dish", emoji: "🥗", tag: "Bistro Grill", c1: "#1e40af", c2: "#0b1947" },
+            { name: "Choco Heaven", rating: "4.9", eta: "20-25 mins", cuisine: "Cakes & Pastries", address: "Jayanagar, Bengaluru", desc: "Decadent Dutch truffle cakes, lava cakes, and pastries.", kw: "chocolate,cake", emoji: "🍰", tag: "Truffle Cake", c1: "#581c87", c2: "#240938" },
+            { name: "Morning Brew Cafe", rating: "4.6", eta: "15-20 mins", cuisine: "All-Day Breakfast", address: "HSR Layout, Bengaluru", desc: "Avocado toast, poached eggs, and freshly brewed coffee.", kw: "coffee,breakfast", emoji: "☕", tag: "Cafe & Toast", c1: "#78350f", c2: "#331505" },
+            { name: "Golden Dragon", rating: "4.5", eta: "25-35 mins", cuisine: "Indo-Chinese", address: "Vijayanagar, Bengaluru", desc: "Schezwan fried rice, Gobi Manchurian, and chilli paneer.", kw: "friedrice,asian", emoji: "🥡", tag: "Schezwan", c1: "#991b1b", c2: "#3d0909" }
+        ];
+
+        let cart = [];
+
+        function renderRestaurants(list) {
+            const grid = document.getElementById("restaurantGrid");
+            const summary = document.getElementById("resultSummary");
+            grid.innerHTML = "";
+
+            if (list.length === 0) {
+                summary.textContent = "No matching restaurants found.";
+                grid.innerHTML = `<div class="no-results">
+                    <h4>No restaurants matched your search 🍽️</h4>
+                    <p style="margin: 8px 0 16px; color: #7c5c52;">Try searching for "Biryani", "Pizza", "HSR Layout", or "South Indian".</p>
+                    <button class="order-btn" style="margin: 0 auto;" onclick="resetSearch()">Show All 45 Restaurants</button>
+                </div>`;
+                return;
+            }
+
+            summary.textContent = `Showing ${list.length} restaurant${list.length > 1 ? 's' : ''} near you.`;
+
+            list.forEach((r, index) => {
+                const livePhotoUrl = `https://loremflickr.com{r.kw}?lock=${index + 10}`;
+                const fallbackSvgUrl = makeFallbackSvg(r.emoji, r.tag, r.c1, r.c2);
+
+                const card = document.createElement("div");
+                card.className = "restaurant-card";
+                card.innerHTML = `
+                    <img src="${livePhotoUrl}" alt="${r.name}" class="card-img" loading="lazy" onerror="this.onerror=null; this.src='${fallbackSvgUrl}';">
+                    <div class="card-content">
+                        <div>
+                            <h4 class="restaurant-name">${r.name}</h4>
+                            <div class="meta-row">
+                                <span class="rating-badge"><span class="star-icon">★</span> ${r.rating}</span>
+                                <span class="eta">🕒 ${r.eta}</span>
+                            </div>
+                            <p class="info-line">🍴 <strong>Cuisine:</strong> ${r.cuisine}</p>
+                            <p class="info-line">📍 <strong>Address:</strong> ${r.address}</p>
+                            <p class="description">${r.desc}</p>
+                        </div>
+                        <button class="order-btn" onclick="addToCart('${r.name.replace(/'/g, "\\'")}', '${r.tag}')">Order Now →</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterRestaurants() {
+            const query = document.getElementById("searchInput").value.toLowerCase().trim();
+            const clearBtn = document.getElementById("clearBtn");
+            clearBtn.style.display = query ? "inline-block" : "none";
+
+            const filtered = restaurants.filter(r =>
+                r.name.toLowerCase().includes(query) ||
+                r.cuisine.toLowerCase().includes(query) ||
+                r.address.toLowerCase().includes(query) ||
+                r.desc.toLowerCase().includes(query)
+            );
+            renderRestaurants(filtered);
+        }
+
+        function resetSearch() {
+            document.getElementById("searchInput").value = "";
+            document.getElementById("clearBtn").style.display = "none";
+            renderRestaurants(restaurants);
+        }
+
+        function addToCart(restaurantName, itemTag) {
+            cart.push({ restaurant: restaurantName, item: itemTag, price: 249 });
+            document.getElementById("cartCount").textContent = cart.length;
+            showToast(`Added ${itemTag} from ${restaurantName} to Cart!`);
+        }
+
+        function openCartModal() {
+            const container = document.getElementById("cartItemsContainer");
+            if (cart.length === 0) {
+                container.innerHTML = `<p style="color:#7c5c52; text-align:center; padding: 20px 0;">Your cart is empty. Click "Order Now →" on any restaurant!</p>`;
+            } else {
+                let total = 0;
+                container.innerHTML = cart.map(c => {
+                    total += c.price;
+                    return `<div class="cart-item-row">
+                        <span><strong>${c.item}</strong> (${c.restaurant})</span>
+                        <span>₹${c.price}</span>
+                    </div>`;
+                }).join("") + `<div class="cart-item-row" style="border-top:2px solid #46170b; margin-top:8px;">
+                    <strong>Total Amount</strong>
+                    <strong>₹${total}</strong>
+                </div>`;
+            }
+            openModal("cartModal");
+        }
+
+        function checkoutCart() {
+            if (cart.length === 0) {
+                closeModal("cartModal");
+                return;
+            }
+            cart = [];
+            document.getElementById("cartCount").textContent = "0";
+            closeModal("cartModal");
+            showToast("🎉 Order placed! Your delicious food is on the way.");
+        }
+
+        function openModal(id) {
+            document.getElementById(id).style.display = "flex";
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = "none";
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            toast.textContent = msg;
+            toast.style.display = "block";
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.style.display = "none";
+            }, 3000);
+        }
+
+        // Initial load of all 45 restaurants
+        renderRestaurants(restaurants);
+    </script>
+</body>
+</html>

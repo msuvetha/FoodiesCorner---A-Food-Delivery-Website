@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Foodies Corner | Copyright (c) 2026 Suvetha. All rights reserved. | Designed and developed by Suvetha. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodiesCorner | Restaurant Menu</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --maroon: #5b0712;
+    --deep: #39050b;
+    --gold: #ffb51b;
+    --cream: #fff4e7;
+    --orange: #f07819;
+    --ink: #2c1715;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+}
+
+/* NAVBAR */
+.navbar {
+    background: var(--maroon);
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--gold);
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    color: var(--gold);
+}
+
+/* PAGE HEADING */
+.menu-heading {
+    text-align: center;
+    padding: 35px 15px 25px;
+}
+
+.menu-heading h1 {
+    color: var(--maroon);
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.menu-heading p {
+    color: #765b50;
+    font-size: 14px;
+}
+
+/* MENU GRID */
+.menu-container {
+    width: 90%;
+    max-width: 1300px;
+    margin: 10px auto 50px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* FOOD CARD */
+.menu-card {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(57, 5, 11, 0.12);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(57, 5, 11, 0.2);
+}
+
+.food-photo {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-info {
+    padding: 15px;
+}
+
+.card-info h3 {
+    color: var(--maroon);
+    font-size: 18px;
+    margin-bottom: 9px;
+}
+
+.price-rating {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.price {
+    color: var(--orange);
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.rating {
+    color: #d68a00;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.description {
+    color: #705d55;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 42px;
+}
+
+.order-btn {
+    display: block;
+    text-align: center;
+    background: var(--maroon);
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    margin-top: 13px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.order-btn:hover {
+    background: var(--orange);
+}
+
+/* FOOTER */
+footer {
+    background: var(--deep);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+    .menu-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .menu-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 450px) {
+    .menu-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+<script>try{if(localStorage.getItem("fc-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<link rel="stylesheet" href="css/light.css">
+<script defer src="js/mode.js"></script>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">FoodiesCorner</div>
+    <a href="restaurant.jsp">← Back to Restaurants</a>
+</header>
+
+<!-- HEADING -->
+<section class="menu-heading">
+    <h1>Meghana Foods</h1>
+    <p>Explore our delicious menu and choose your favourite food!</p>
+</section>
+
+<!-- MENU CARDS -->
+<section class="menu-container">
+
+    <article class="menu-card">
+        <img class="food-photo" src="images/food1.jpg" alt="Chicken Biryani">
+        <div class="card-info">
+            <h3>Chicken Biryani</h3>
+            <div class="price-rating">
+                <span class="price">₹249</span>
+                <span class="rating">★ 4.8</span>
+            </div>
+            <p class="description">Aromatic basmati rice cooked with tender chicken and traditional spices.</p>
+            <a href="#" class="order-btn">Add to Cart</a>
+        </div>
+    </article>
+
+    <article class="menu-card">
+        <img class="food-photo" src="images/food2.jpg" alt="Mutton Biryani">
+        <div class="card-info">
+            <h3>Mutton Biryani</h3>
+            <div class="price-rating">
+                <span class="price">₹329</span>
+                <span class="rating">★ 4.7</span>
+            </div>
+            <p class="description">Rich and flavourful biryani prepared with tender mutton and fresh herbs.</p>
+            <a href="#" class="order-btn">Add to Cart</a>
+        </div>
+    </article>
+
+    <article class="menu-card">
+        <img class="food-photo" src="images/food3.jpg" alt="Paneer Biryani">
+        <div class="card-info">
+            <h3>Paneer Biryani</h3>
+            <div class="price-rating">
+                <span class="price">₹219</span>
+                <span class="rating">★ 4.5</span>
+            </div>
+            <p class="description">Delicious paneer pieces mixed with fragrant rice and special masala.</p>
+            <a href="#" class="order-btn">Add to Cart</a>
+        </div>
+    </article>
+
+    <article class="menu-card">
+        <img class="food-photo" src="images/food4.jpg" alt="Chicken 65">
+        <div class="card-info">
+            <h3>Chicken 65</h3>
+            <div class="price-rating">
+                <span class="price">₹189</span>
+                <span class="rating">★ 4.6</span>
+            </div>
+            <p class="description">Crispy fried chicken tossed with curry leaves and spicy seasoning.</p>
+            <a href="#" class="order-btn">Add to Cart</a>
+        </div>
+    </article>
+
+    <article class="menu-card">
+        <img class="food-photo" src="images/food5.jpg" alt="Chicken Kebab">
+        <div class="card-info">
+            <h3>Chicken Kebab</h3>
+            <div class="price-rating">
+                <span class="price">₹199</span>
+                <span class="rating">★ 4.4</span>
+            </div>
+            <p class="description">Juicy chicken pieces marinated with aromatic spices and grilled perfectly.</p>
+            <a href="#" class="order-btn">Add to Cart</a>
+        </div>
+    </article>
+
+    <article class="menu-card">
+        <img class="food-photo" src="images/food6.jpg" alt="Butter Chicken">
+        <div class="card-info">
+            <h3>Butter Chicken</h3>
+            <div class="price-rating">
+                <span class="price">₹279</span>
+                <span class="rating">★ 4.8</span>
+            </div>
+            <p class="description">Tender chicken cooked in a creamy tomato and butter-based gravy.</p>
+            <a href="#" class="order-btn">Add to Cart</a>
+        </div>
+    </article>
+
+    <article class="menu-card">
+        <img class="food-photo" src="images/food7.jpg" alt="Veg Fried Rice">
+        <div class="card-info">
+            <h3>Veg Fried Rice</h3>
+            <div class="price-rating">
+                <span class="price">₹159</span>
+                <span class="rating">★ 4.3</span>
+            </div>
+            <p class="description">Fresh vegetables tossed with rice, sauces and aromatic seasonings.</p>
+            <a href="#" class="order-btn">Add to Cart</a>
+        </div>
+    </article>
+
+    <article class="menu-card">
+        <img class="food-photo" src="images/food8.jpg" alt="Chicken Fried Rice">
+        <div class="card-info">
+            <h3>Chicken Fried Rice</h3>
+            <div class="price-rating">
+                <span class="price">₹199</span>
+                <span class="rating">★ 4.5</span>
+            </div>
+            <p class="description">Delicious fried rice prepared with chicken, vegetables and sauces.</p>
+            <a href="#" class="order-btn">Add to Cart</a>
+        </div>
+    </article>
+
+    <article class="menu-card">
+        <img class="food-photo" src="images/food9.jpg" alt="Gobi Manchurian">
+        <div class="card-info">
+            <h3>Gobi Manchurian</h3>
+            <div class="price-rating">
+                <span class="price">₹149</span>
+                <span class="rating">★ 4.2</span>
+            </div>
+            <p class="description">Crispy cauliflower tossed in a delicious Indo-Chinese sauce.</p>
+            <a href="#" class="order-btn">Add to Cart</a>
+        </div>
+    </article>
+
+    <article class="menu-card">
+        <img class="food-photo" src="images/food10.jpg" alt="Double Ka Meetha">
+        <div class="card-info">
+            <h3>Double Ka Meetha</h3>
+            <div class="price-rating">
+                <span class="price">₹99</span>
+                <span class="rating">★ 4.6</span>
+            </div>
+            <p class="description">Traditional bread pudding dessert prepared with milk, nuts and saffron.</p>
+            <a href="#" class="order-btn">Add to Cart</a>
+        </div>
+    </article>
+
+</section>
+
+<footer>
+    © 2026 FoodiesCorner | Delicious Food, Delivered With Love
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+/*
+ * Foodies Corner
+ * Copyright (c) 2026 Suvetha. All rights reserved.
+ * Designed and developed by Suvetha.
+ */
+/* toggle button (both modes) */
+.fc-tgl{display:inline-flex;align-items:center;gap:8px;margin-left:12px;padding:8px 15px 8px 11px;border-radius:999px;border:1px solid var(--line);background:var(--s2);color:var(--tx);font:600 13px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:transform .25s ease,border-color .25s,box-shadow .25s,background .25s}
+.fc-tgl:hover{transform:translateY(-2px);border-color:var(--or);box-shadow:0 8px 20px -10px var(--or)}
+.fc-tgl svg{width:18px;height:18px;flex:none;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.fc-tgl.spin svg{transform:rotate(360deg)}
+.fc-tgl.float{position:fixed;top:16px;right:16px;z-index:9999;box-shadow:0 10px 26px -12px #000;margin:0}
+html.fc-t body,html.fc-t body *{transition:background-color .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease!important}
+/* ===== light mode ===== */
+html[data-theme=light]{--bg:#faf7f4;--s1:#fff;--s2:#fbf7f3;--line:#e8e1da;--tx:#1f2430;--mut:#6b7280;--or:#7b1021;--or2:#7b1021;--am:#7b1021;--teal:#1f9d55;--btn:linear-gradient(120deg,#7b1021,#5e0b18);--gold:#f5a623;color-scheme:light;background:#faf7f4}
+html[data-theme=light] body{background:#faf7f4!important;color:#1f2430!important}
+html[data-theme=light] ::-webkit-scrollbar-track{background:#faf7f4}
+html[data-theme=light] ::-webkit-scrollbar-thumb{background:#c9bdb4}
+/* navbar */
+html[data-theme=light] .navbar{background:#fff!important;border-bottom:1px solid #e8e1da!important;box-shadow:0 1px 8px rgba(40,20,20,.05);backdrop-filter:none}
+html[data-theme=light] .navbar.fc-scrolled{box-shadow:0 8px 20px -10px rgba(40,20,20,.3)}
+html[data-theme=light] .logo,html[data-theme=light] .brand h1{color:#7b1021!important}
+html[data-theme=light] .brand h1 span{color:#f5a623!important}
+html[data-theme=light] .brand small{color:#6b7280!important}
+html[data-theme=light] .navbar a,html[data-theme=light] .nav-links a{color:#1f2430!important}
+html[data-theme=light] .nav-links a:hover{color:#7b1021!important;background:#f6ece8}
+html[data-theme=light] .nav-links a.active{background:#7b1021!important;color:#fff!important;box-shadow:none}
+html[data-theme=light] .navbar>a:hover{color:#7b1021!important}
+/* hero */
+html[data-theme=light] .hero{background:radial-gradient(620px 340px at 85% 20%,rgba(245,166,35,.3),transparent 65%),linear-gradient(120deg,#5e0b18,#7b1021 60%,#8f1a2c)!important;border-bottom:0}
+html[data-theme=light] .hero h2 span{color:#f5a623!important}
+html[data-theme=light] .hero p{color:#f1e7e1!important}
+html[data-theme=light] .search{background:#fff!important;border-color:transparent;box-shadow:0 12px 30px -12px rgba(0,0,0,.6)!important}
+html[data-theme=light] .search:focus-within{border-color:#f5a623;box-shadow:0 0 0 4px rgba(245,166,35,.35),0 12px 30px -12px rgba(0,0,0,.6)!important}
+html[data-theme=light] .search input{color:#1f2430!important}
+html[data-theme=light] .search input::placeholder{color:#8b8580}
+html[data-theme=light] .fc-feat{border-color:rgba(255,255,255,.35);box-shadow:0 0 0 1px rgba(245,166,35,.55),0 26px 44px -20px rgba(0,0,0,.65)}
+html[data-theme=light] .th{background:rgba(255,255,255,.15)}
+html[data-theme=light] .th.on{border-color:#f5a623;box-shadow:0 0 14px -2px #f5a623}
+html[data-theme=light] .fc-cap em{color:#f5a623}
+/* trust strip, chips */
+html[data-theme=light] .fc-trust{background:#fff}
+html[data-theme=light] .fc-trust i{background:#f6ece8;color:#7b1021}
+html[data-theme=light] .category{background:#fff!important;color:#1f2430!important;border:1px solid #e8e1da!important}
+html[data-theme=light] .category:hover{border-color:#7b1021!important;color:#7b1021!important}
+html[data-theme=light] .category.fc-on{background:#7b1021!important;border-color:#7b1021!important;color:#fff!important;box-shadow:none!important}
+/* offers */
+html[data-theme=light] .fc-offer:nth-child(1){background:linear-gradient(120deg,#7b1021,#a3182c)}
+html[data-theme=light] .fc-offer:nth-child(2){background:linear-gradient(120deg,#1f2937,#3b4656)}
+html[data-theme=light] .fc-offer:nth-child(3){background:linear-gradient(120deg,#9a5b00,#c9810f)}
+html[data-theme=light] .fc-modal{background:rgba(20,10,10,.6)}
+html[data-theme=light] .fc-sheet{background:#fff;color:#1f2430;border-color:#e8e1da}
+html[data-theme=light] .fc-item{background:#fff}
+html[data-theme=light] .fc-item:hover{border-color:#7b1021;box-shadow:0 12px 24px -14px rgba(40,20,20,.45)}
+html[data-theme=light] .fc-item h4{color:#1f2430}
+html[data-theme=light] .fc-item .pr b{color:#7b1021}
+html[data-theme=light] .fc-item .ph u{background:#7b1021}
+html[data-theme=light] .fc-item .go{border-color:#7b1021;color:#7b1021}
+html[data-theme=light] .fc-item .go:hover{background:#7b1021;color:#fff}
+html[data-theme=light] .fc-empty{background:#fff}
+/* headings + cards */
+html[data-theme=light] .section-heading h2{color:#1f2430!important}
+html[data-theme=light] .section-heading:before{box-shadow:none}
+html[data-theme=light] .restaurant-card,html[data-theme=light] .menu-card,html[data-theme=light] .restaurant-group,html[data-theme=light] .checkout-card{background:#fff!important;border-color:#e8e1da!important;box-shadow:0 1px 3px rgba(40,20,20,.06)!important}
+html[data-theme=light] .restaurant-card:hover,html[data-theme=light] .menu-card:hover{border-color:#d9c9c0!important;box-shadow:0 16px 30px -16px rgba(60,20,20,.4)!important}
+html[data-theme=light] .restaurant-card .food-photo{border-bottom:1px solid #f1ebe5}
+html[data-theme=light] .card-info h3,html[data-theme=light] .restaurant-card .card-info h3{color:#1f2430!important}
+html[data-theme=light] .restaurant-card:hover h3,html[data-theme=light] .menu-card:hover h3{color:#7b1021!important}
+html[data-theme=light] .card-info p b{color:#1f2430!important}
+html[data-theme=light] .rating{background:#e8f6ee!important;color:#1f9d55!important;border-color:#bfe3cd}
+html[data-theme=light] .menu-card .rating{background:#fff4de!important;color:#b26a00!important;border-color:#f3dfa8}
+html[data-theme=light] .eta{color:#6b7280!important}
+html[data-theme=light] .menu-heading{background:#fff}
+html[data-theme=light] .fc-mosaic::after{background:rgba(20,8,10,.66)}
+/* buttons */
+html[data-theme=light] .order-btn,html[data-theme=light] .action-btn,html[data-theme=light] .login-btn,html[data-theme=light] .register-btn,html[data-theme=light] .update-btn,html[data-theme=light] .profile-btn,html[data-theme=light] .place-order-btn,html[data-theme=light] .home-btn{background:#7b1021!important;box-shadow:none!important}
+html[data-theme=light] .order-btn:hover,html[data-theme=light] .action-btn:hover,html[data-theme=light] .login-btn:hover,html[data-theme=light] .register-btn:hover,html[data-theme=light] .update-btn:hover,html[data-theme=light] .profile-btn:hover,html[data-theme=light] .place-order-btn:hover,html[data-theme=light] .home-btn:hover{background:#5e0b18!important;filter:none;box-shadow:none!important}
+html[data-theme=light] .back-btn,html[data-theme=light] .back-cart-btn{background:#fff!important;color:#7b1021!important;border-color:#7b1021!important}
+html[data-theme=light] .back-btn:hover,html[data-theme=light] .back-cart-btn:hover{background:#7b1021!important;color:#fff!important}
+html[data-theme=light] .back-link:hover,html[data-theme=light] .signup-link a:hover,html[data-theme=light] .login-link a:hover{color:#f5a623!important}
+html[data-theme=light] .quantity-btn{background:#7b1021!important}
+/* cart + checkout */
+html[data-theme=light] .restaurant-heading,html[data-theme=light] .checkout-card h2{border-bottom-color:#f5a623!important}
+html[data-theme=light] .item-name,html[data-theme=light] .item-details p{color:#1f2430}
+html[data-theme=light] .cart-item:hover{background:#fcf8f5}
+html[data-theme=light] .remove-btn{background:#fff!important;color:#c0392b!important;border-color:#e3b1ab!important}
+html[data-theme=light] .remove-btn:hover{background:#c0392b!important;color:#fff!important}
+html[data-theme=light] .total{background:#fff!important;border-left-color:#f5a623}
+html[data-theme=light] .bill-total,html[data-theme=light] .bill-total span{border-top-color:#f5a623!important}
+html[data-theme=light] .restaurant-info,html[data-theme=light] .delivery-estimate{background:#fff8e6!important;border-color:#f3dfa8!important;border-left-color:#f5a623!important}
+html[data-theme=light] .secure-message{background:#e8f6ee!important;color:#1f9d55!important;border-color:#bfe3cd!important}
+html[data-theme=light] .form-group label{color:#1f2430!important}
+html[data-theme=light] .tag-label{background:#fff!important;color:#1f2430!important}
+html[data-theme=light] .tag-label:hover{border-color:#7b1021!important}
+html[data-theme=light] .tag-option input:checked+.tag-label{background:#7b1021!important;color:#fff!important}
+html[data-theme=light] .payment-card{background:#fff!important}
+html[data-theme=light] .payment-card:hover{border-color:#7b1021!important}
+html[data-theme=light] .payment-option input:checked+.payment-card{background:#fdf3f4!important;border-color:#7b1021!important;box-shadow:none}
+/* inputs */
+html[data-theme=light] input,html[data-theme=light] textarea,html[data-theme=light] select{background:#fff!important;color:#1f2430!important;border-color:#d9d1c9!important}
+html[data-theme=light] input::placeholder,html[data-theme=light] textarea::placeholder{color:#9a928b}
+html[data-theme=light] input:focus,html[data-theme=light] textarea:focus,html[data-theme=light] select:focus{border-color:#7b1021!important;box-shadow:0 0 0 3px rgba(123,16,33,.12)!important}
+html[data-theme=light] option{background:#fff;color:#1f2430}
+html[data-theme=light] .search input{background:transparent!important;border:0!important;box-shadow:none!important}
+/* auth, profile, confirmation */
+html[data-theme=light] body:has(.login-container,.register-container,.edit-container,.profile-container,.confirmation-container,.success-container){background:radial-gradient(600px 420px at 18% 12%,rgba(123,16,33,.14),transparent 65%),radial-gradient(600px 420px at 88% 92%,rgba(245,166,35,.2),transparent 65%),#faf7f4!important}
+html[data-theme=light] .login-container,html[data-theme=light] .register-container,html[data-theme=light] .edit-container,html[data-theme=light] .profile-container,html[data-theme=light] .confirmation-container,html[data-theme=light] .success-container{background:#fff!important;border-color:#e8e1da!important;border-top-color:#7b1021!important;box-shadow:0 30px 60px -28px rgba(60,20,20,.45)!important;color:#1f2430}
+html[data-theme=light] .login-container label,html[data-theme=light] .register-container label,html[data-theme=light] .edit-container label{color:#1f2430!important}
+html[data-theme=light] .profile-item p{color:#1f2430!important}
+html[data-theme=light] .success-icon{background:#e8f6ee!important;color:#1f9d55!important}
+/* footer + copyright */
+html[data-theme=light] .footer,html[data-theme=light] footer{background:#1f1416!important}
+html[data-theme=light] .footer h4,html[data-theme=light] .tagline{color:#f5a623!important}
+html[data-theme=light] .footer a:hover{color:#f5a623!important}
+html[data-theme=light] .fc-foot{background:#1f1416}
+html[data-theme=light] .fc-foot.fix{background:rgba(31,20,22,.88)}

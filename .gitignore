@@ -1,0 +1,11 @@
+# compiled files and build output
+bin/
+build/
+target/
+*.class
+
+# Eclipse and Tomcat files
+.metadata/
+.settings/
+Servers/
+*.log

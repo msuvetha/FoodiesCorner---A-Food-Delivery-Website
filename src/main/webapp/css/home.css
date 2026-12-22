@@ -1,0 +1,656 @@
+/*
+ * Foodies Corner
+ * Copyright (c) 2026 Suvetha. All rights reserved.
+ * Designed and developed by Suvetha.
+ */
+/* ==========================================================
+   home.css  -  styling for home.jsp
+   Designed and developed by Suvetha.
+
+   HOW THE DARK / LIGHT THEME WORKS
+   ---------------------------------
+   All colours are written once as CSS variables (--name).
+   The page starts with the DARK colours (:root).
+   When the user clicks the switch button, JS puts
+   data-theme="light" on the <html> tag, and the LIGHT colours
+   below replace the dark ones. The rest of the CSS never changes.
+   ========================================================== */
+
+
+/* ---------- 1. COLOURS ---------- */
+
+/* dark mode (default) */
+:root {
+    --bg: #0d0a10;               /* page background */
+    --surface: #16111b;          /* cards, navbar */
+    --surface-2: #1f1827;        /* inputs, small boxes */
+    --border: rgba(255, 255, 255, 0.10);
+    --text: #f6f1f8;             /* normal text */
+    --heading: #ffffff;          /* headings */
+    --muted: #a99eb6;            /* grey small text */
+    --accent: #ff6a13;           /* main bright orange */
+    --accent-text: #ff9a1f;      /* orange used for text */
+    --price: #ffc233;            /* gold used for prices */
+    --button: linear-gradient(120deg, #f25a00, #ff8a1f);
+    --navbar-bg: rgba(13, 10, 16, 0.92);
+    --hero-bg: radial-gradient(700px 380px at 82% 25%, rgba(255, 106, 19, 0.30), transparent 65%),
+               radial-gradient(560px 380px at 0 100%, rgba(124, 77, 255, 0.22), transparent 65%),
+               #0d0a10;
+    --hero-highlight: #ff9a1f;   /* "Delivered with Love" */
+    --good: #2ee6a6;             /* rating green */
+    --good-bg: rgba(46, 230, 166, 0.14);
+    --footer-bg: #08060b;
+    --footer-title: #ff9a1f;
+    --card-shadow: 0 10px 24px -16px #000;
+    --card-hover-shadow: 0 0 28px -8px rgba(255, 106, 19, 0.55), 0 18px 30px -16px #000;
+
+    /* the three offer banners (each has a start and an end colour) */
+    --offer1-a: #ff5a00;  --offer1-b: #ff2e63;
+    --offer2-a: #7c4dff;  --offer2-b: #3b82f6;
+    --offer3-a: #ff9a00;  --offer3-b: #ffc233;
+
+    --page-width: 1240px;
+}
+
+/* light mode: only the colours change */
+[data-theme="light"] {
+    --bg: #faf7f4;
+    --surface: #ffffff;
+    --surface-2: #fbf7f3;
+    --border: #e8e1da;
+    --text: #1f2430;
+    --heading: #1f2430;
+    --muted: #6b7280;
+    --accent: #7b1021;           /* maroon */
+    --accent-text: #7b1021;
+    --price: #7b1021;
+    --button: linear-gradient(120deg, #7b1021, #5e0b18);
+    --navbar-bg: #ffffff;
+    --hero-bg: radial-gradient(620px 340px at 85% 20%, rgba(245, 166, 35, 0.30), transparent 65%),
+               linear-gradient(120deg, #5e0b18, #7b1021 60%, #8f1a2c);
+    --hero-highlight: #f5a623;   /* gold */
+    --good: #1f9d55;
+    --good-bg: #e8f6ee;
+    --footer-bg: #1f1416;
+    --footer-title: #f5a623;
+    --card-shadow: 0 1px 3px rgba(40, 20, 20, 0.08);
+    --card-hover-shadow: 0 16px 30px -16px rgba(60, 20, 20, 0.40);
+
+    --offer1-a: #7b1021;  --offer1-b: #a3182c;
+    --offer2-a: #1f2937;  --offer2-b: #3b4656;
+    --offer3-a: #9a5b00;  --offer3-b: #c9810f;
+}
+
+
+/* ---------- 2. BASIC PAGE SETTINGS ---------- */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.5;
+    transition: background 0.35s, color 0.35s;   /* smooth dark/light change */
+}
+
+h1, h2, h3, h4 { font-family: "Poppins", "Inter", sans-serif; color: var(--heading); }
+
+a { text-decoration: none; color: inherit; }
+
+button { font-family: inherit; cursor: pointer; border: none; }
+
+img { display: block; max-width: 100%; }
+
+
+/* ---------- 3. NAVBAR ---------- */
+
+.navbar {
+    position: sticky;            /* stays at the top while scrolling */
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px max(4%, calc((100% - var(--page-width)) / 2));
+    background: var(--navbar-bg);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    transition: box-shadow 0.3s, background 0.35s;
+}
+
+.navbar.scrolled { box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.5); }
+
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-icon { font-size: 34px; color: var(--accent); }
+.brand h1 { font-size: 24px; line-height: 1.1; }
+.brand h1 span { color: var(--accent-text); }
+.brand small { color: var(--muted); font-size: 12px; }
+
+.nav-links { display: flex; align-items: center; gap: 4px; }
+
+.nav-links a {
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: background 0.2s, color 0.2s;
+}
+.nav-links a:hover { background: var(--surface-2); color: var(--accent-text); }
+.nav-links a.active { background: var(--button); color: #fff; }
+
+/* dark / light switch button */
+.theme-btn {
+    margin-left: 10px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 13px;
+    transition: transform 0.25s, border-color 0.25s;
+}
+.theme-btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+
+/* ---------- 4. HERO ---------- */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;      /* text | photos */
+    gap: 40px;
+    align-items: center;
+    padding: 56px max(4%, calc((100% - var(--page-width)) / 2));
+    background: var(--hero-bg);
+}
+
+.hero-text h2 { color: #fff; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.12; }
+.hero-text h2 span { color: var(--hero-highlight); }
+.hero-text p { color: #e2d8ec; font-size: 18px; margin: 12px 0 24px; }
+
+.search-box {
+    display: flex;
+    max-width: 560px;
+    padding: 6px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: box-shadow 0.3s, border-color 0.3s;
+}
+.search-box:focus-within {                        /* glow when typing */
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(255, 106, 19, 0.25);
+}
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 16px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 16px;
+}
+.search-box button {
+    padding: 0 26px;
+    border-radius: 8px;
+    background: var(--button);
+    color: #fff;
+    font-weight: 700;
+    transition: transform 0.2s, filter 0.2s;
+}
+.search-box button:hover { transform: scale(1.04); filter: brightness(1.12); }
+
+/* big photo + small photos */
+.hero-photos { display: grid; gap: 14px; justify-items: end; }
+
+.big-photo {
+    position: relative;
+    width: min(100%, 470px);
+    aspect-ratio: 4 / 3;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 0 1px rgba(255, 138, 0, 0.35), 0 0 46px -8px rgba(255, 106, 19, 0.6);
+}
+.big-photo img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s; }
+.big-photo img.fade { opacity: 0; }                /* used while the photo changes */
+
+.photo-caption {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: rgba(10, 6, 14, 0.75);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+}
+.photo-caption b { margin-left: 10px; color: #ffc233; }
+
+.thumb-row { display: flex; gap: 10px; width: min(100%, 470px); }
+
+.thumb {
+    flex: 1;
+    aspect-ratio: 1;
+    padding: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    opacity: 0.6;
+    background: var(--surface);
+    transition: opacity 0.25s, transform 0.25s, border-color 0.25s;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb:hover { opacity: 1; transform: translateY(-2px); }
+.thumb.active { opacity: 1; border-color: var(--hero-highlight); }
+
+
+/* ---------- 5. INFO STRIP ---------- */
+
+.info-strip { background: var(--surface); border-bottom: 1px solid var(--border); }
+
+.info-strip-inner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: min(var(--page-width), 92%);
+    margin: 0 auto;
+}
+.info-item { display: flex; align-items: center; gap: 12px; padding: 16px 10px; }
+.info-item b { display: block; font-size: 15px; }
+.info-item small { color: var(--muted); font-size: 13px; }
+.info-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    flex: none;
+    border-radius: 50%;
+    background: var(--surface-2);
+    color: var(--accent-text);
+    font-weight: 700;
+}
+
+
+/* ---------- 6. CUISINE BUTTONS ---------- */
+
+.chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: min(var(--page-width), 92%);
+    margin: 0 auto;
+    padding: 26px 0 4px;
+}
+.chip {
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 14px;
+    transition: transform 0.2s, border-color 0.2s, color 0.2s, background 0.2s;
+}
+.chip:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent-text); }
+.chip.active { background: var(--button); border-color: transparent; color: #fff; }
+
+
+/* ---------- 7. OFFER BANNERS (glow + blink) ---------- */
+
+.offers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    width: min(var(--page-width), 92%);
+    margin: 24px auto 0;
+}
+
+/* banner colours (also used by the popup header) */
+.bg-offer-1 { background: linear-gradient(120deg, var(--offer1-a), var(--offer1-b)); --glow: var(--offer1-a); }
+.bg-offer-2 { background: linear-gradient(120deg, var(--offer2-a), var(--offer2-b)); --glow: var(--offer2-a); }
+.bg-offer-3 { background: linear-gradient(120deg, var(--offer3-a), var(--offer3-b)); --glow: var(--offer3-a); }
+
+.offer-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 178px;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    cursor: pointer;
+    animation: glow 2.6s ease-in-out infinite;       /* the glowing border */
+    transition: transform 0.3s;
+}
+.offer-card:nth-child(2) { animation-delay: 0.8s; }
+.offer-card:nth-child(3) { animation-delay: 1.6s; }
+.offer-card:hover { transform: translateY(-5px) scale(1.01); }
+
+/* a light streak that sweeps across the banner */
+.offer-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 38%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transform: skewX(-20deg);
+    pointer-events: none;
+    animation: shine 4.5s ease-in-out infinite;
+}
+
+/* food photo fades into the banner from the right */
+.offer-card img {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 52%;
+    height: 100%;
+    object-fit: cover;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%);
+    mask-image: linear-gradient(90deg, transparent, #000 55%);
+    transition: transform 0.6s;
+}
+.offer-card:hover img { transform: scale(1.05); }
+
+.offer-card > * { position: relative; z-index: 2; }
+.offer-card > img { position: absolute; z-index: 0; }
+
+.offer-card h3 { color: #fff; font-size: 27px; line-height: 1.15; max-width: 56%; margin: 6px 0 4px; }
+.offer-card p { font-size: 14px; max-width: 56%; }
+
+.offer-tag { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; }
+.offer-tag::before {                                  /* blinking dot */
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 10px #fff;
+    animation: blink 1s ease-in-out infinite;
+}
+
+.offer-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: #fff;
+    color: #1a0b00;
+    font-weight: 700;
+    font-size: 13px;
+}
+.offer-price {                                        /* blinking price tag */
+    position: absolute !important;
+    right: 12px;
+    bottom: 12px;
+    z-index: 4 !important;
+    padding: 5px 11px;
+    border-radius: 6px;
+    background: #fff;
+    color: #1a0b00;
+    font-weight: 800;
+    font-size: 12px;
+    animation: blink 1.4s ease-in-out infinite;
+}
+
+
+/* ---------- 8. RESTAURANT CARDS ---------- */
+
+.section-heading, .subtitle { width: min(var(--page-width), 92%); margin: 0 auto; }
+
+.section-heading { display: flex; align-items: center; gap: 12px; padding-top: 36px; }
+.section-heading::before {
+    content: "";
+    width: 5px;
+    height: 28px;
+    border-radius: 3px;
+    background: var(--button);
+}
+.section-heading h2 { font-size: 28px; }
+.subtitle { color: var(--muted); font-size: 15px; margin-top: 4px; }
+
+.restaurant-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 22px;
+    width: min(var(--page-width), 92%);
+    margin: 20px auto 0;
+    padding-bottom: 40px;
+}
+
+.restaurant-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s, background 0.35s;
+}
+.restaurant-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: var(--card-hover-shadow);
+}
+
+/* restaurant logos have a white background, so we keep a white box for them */
+.logo-photo {
+    width: 100%;
+    height: 170px;
+    padding: 14px;
+    object-fit: contain;
+    background: #fff;
+    transition: transform 0.5s;
+}
+.restaurant-card:hover .logo-photo { transform: scale(1.04); }
+
+.card-info { position: relative; flex: 1; padding: 16px 16px 66px; }   /* extra bottom space for the button */
+.card-info h3 { font-size: 18px; transition: color 0.2s; }
+.restaurant-card:hover h3 { color: var(--accent-text); }
+.card-info p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.card-info p b { color: var(--text); }
+
+.meta-line { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 13px; }
+.rating {
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--good-bg);
+    color: var(--good);
+    font-weight: 700;
+}
+.eta { color: var(--muted); }
+
+.view-btn {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    padding: 9px 18px;
+    border-radius: 10px;
+    background: var(--button);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform 0.2s, filter 0.2s;
+}
+.view-btn:hover { transform: translateY(-2px); filter: brightness(1.12); }
+
+.empty-message {
+    display: none;                    /* JS shows it when nothing matches */
+    width: min(560px, 92%);
+    margin: 0 auto 40px;
+    padding: 36px 20px;
+    text-align: center;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-weight: 600;
+}
+.empty-message.show { display: block; }
+
+.restaurant-card.hidden { display: none; }       /* cards removed by the filter */
+
+
+/* ---------- 9. FOOTER ---------- */
+
+.footer { margin-top: 20px; padding: 36px max(4%, calc((100% - var(--page-width)) / 2)) 0; background: var(--footer-bg); color: #cfc5d9; }
+
+.footer-main { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 30px; }
+.footer h4 { color: var(--footer-title); font-size: 15px; margin-bottom: 10px; }
+.footer a, .footer p { display: block; color: #cfc5d9; font-size: 14px; margin-bottom: 6px; }
+.footer a:hover { color: var(--footer-title); }
+.footer-logo { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 22px; color: #fff; }
+.footer-logo span { color: var(--footer-title); }
+.tagline { margin-top: 10px; color: var(--footer-title) !important; font-weight: 600; }
+
+.copyright {
+    margin-top: 26px;
+    padding: 16px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: center;
+    font-size: 13px;
+    color: #b7aac4;
+}
+.copyright b { color: #fff; }
+
+
+/* ---------- 10. OFFER POPUP ---------- */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(5, 3, 8, 0.78);
+    opacity: 0;
+    pointer-events: none;             /* hidden until .open is added */
+    transition: opacity 0.25s;
+}
+.modal.open { opacity: 1; pointer-events: auto; }
+
+.modal-box {
+    width: min(980px, 100%);
+    max-height: 88vh;
+    overflow: auto;
+    border-radius: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transform: translateY(20px);
+    transition: transform 0.3s;
+}
+.modal.open .modal-box { transform: none; }
+
+.modal-head { position: relative; padding: 26px 30px; color: #fff; }
+.modal-head h3 { color: #fff; font-size: 26px; margin-bottom: 4px; }
+.modal-code {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1.5px dashed rgba(255, 255, 255, 0.85);
+    font-weight: 700;
+    font-size: 13px;
+}
+.modal-close {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.3);
+    color: #fff;
+    font-size: 22px;
+    transition: transform 0.3s;
+}
+.modal-close:hover { transform: rotate(90deg); }
+
+.modal-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    padding: 24px 28px 6px;
+}
+.food-item {
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    transition: transform 0.25s, border-color 0.25s;
+}
+.food-item:hover { transform: translateY(-4px); border-color: var(--accent); }
+.food-item-photo { position: relative; height: 130px; overflow: hidden; }
+.food-item-photo img { width: 100%; height: 100%; object-fit: cover; }
+.food-item-photo span {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    padding: 4px 9px;
+    border-radius: 5px;
+    background: var(--button);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+}
+.food-item-body { padding: 12px 14px 14px; }
+.food-item-body h4 { font-size: 15px; margin-bottom: 6px; }
+.food-price { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.food-price b { font-family: "Poppins", sans-serif; font-size: 19px; color: var(--price); }
+.food-price s { color: var(--muted); font-size: 13px; }
+.food-item-body button {
+    width: 100%;
+    padding: 9px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--accent-text);
+    font-weight: 600;
+    font-size: 13px;
+    transition: background 0.2s, color 0.2s;
+}
+.food-item-body button:hover { background: var(--button); color: #fff; border-color: transparent; }
+.modal-note { padding: 4px 30px 22px; color: var(--muted); font-size: 12px; }
+
+
+/* ---------- 11. ANIMATIONS ---------- */
+
+/* cards slide up when they appear on the screen (JS adds the .show class) */
+.js .reveal { opacity: 0; translate: 0 24px; }
+.js .reveal.show { opacity: 1; translate: 0 0; transition: opacity 0.6s, translate 0.6s, transform 0.3s, box-shadow 0.3s, border-color 0.3s; }
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 16px -2px var(--glow); }
+    50%      { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.30), 0 0 42px 2px var(--glow); }
+}
+@keyframes shine { 0% { left: -60%; } 35%, 100% { left: 140%; } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+/* people who turned on "reduce motion" in their system get no animation */
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    .js .reveal { opacity: 1; translate: 0 0; }
+}
+
+
+/* ---------- 12. MOBILE / SMALL SCREENS ---------- */
+
+@media (max-width: 900px) {
+    .navbar { flex-wrap: wrap; gap: 8px; }
+    .nav-links { flex-wrap: wrap; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-photos { justify-items: start; }
+    .offers { grid-template-columns: 1fr; }
+    .info-strip-inner { grid-template-columns: repeat(2, 1fr); }
+    .footer-main { grid-template-columns: repeat(2, 1fr); }
+}
